@@ -8,18 +8,19 @@ datasource db {
 }
 
 model Users {
-  id               String    @id @default(uuid()) @db.Uuid
-  username         String    @unique
-  email            String    @unique
+  id               String        @id @default(uuid()) @db.Uuid
+  username         String        @unique
+  email            String        @unique
   password         String
-  lastName         String    @map("last_name")
-  firstName        String    @map("first_name")
-  phone            String?   @unique
+  lastName         String        @map("last_name")
+  firstName        String        @map("first_name")
+  phone            String?       @unique
   verificationDate DateTime?
-  createdAt        DateTime  @default(now()) @map("created_at")
-  updatedAt        DateTime  @updatedAt @map("updated_at")
-  role             Role      @relation(fields: [roleId], references: [id])
-  roleId           String    @db.Uuid
+  createdAt        DateTime      @default(now()) @map("created_at")
+  updatedAt        DateTime      @updatedAt @map("updated_at")
+  role             Role          @relation(fields: [roleId], references: [id])
+  roleId           String        @db.Uuid
+  reservations     Reservation[]
 }
 
 model Role {
@@ -28,4 +29,32 @@ model Role {
   users    Users[]
 
   @@map("role")
+}
+
+model Reservation {
+  id            String   @id @default(uuid()) @map("reservation_id") @db.Uuid
+  code          String   @unique @db.VarChar(50)
+  startDatetime DateTime @db.Timestamp(6)
+  endDatetime   DateTime @db.Timestamp(6)
+  partySize     Int      @db.SmallInt
+  createdAt     DateTime @default(now()) @db.Timestamp(6)
+  updatedAt     DateTime @default(now()) @updatedAt @db.Timestamp(6)
+
+  userId   String @map("user_id") @db.Uuid
+  courtId  String @map("court_id") @db.Uuid
+  statusId Int    @map("status_id")
+
+  user   Users             @relation(fields: [userId], references: [id])
+  // court  Court          @relation(fields: [courtId], references: [id]) //
+  status ReservationStatus @relation(fields: [statusId], references: [id])
+
+  @@map("RESERVATION")
+}
+
+model ReservationStatus {
+  id           Int           @id @default(autoincrement()) @map("status_id")
+  statusName   String        @unique @db.VarChar(20)
+  reservations Reservation[]
+
+  @@map("RESERVATION_STATUS")
 }
