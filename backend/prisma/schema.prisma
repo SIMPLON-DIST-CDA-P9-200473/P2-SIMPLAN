@@ -7,11 +7,25 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-/// Modèle d'exemple, à remplacer par les vôtres.
-model Note {
-  id        String   @id @default(cuid())
-  title     String
-  content   String   @default("")
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+model Users {
+  id               String    @id @default(uuid()) @db.Uuid
+  username         String    @unique
+  email            String    @unique
+  password         String
+  lastName         String    @map("last_name")
+  firstName        String    @map("first_name")
+  phone            String?   @unique
+  verificationDate DateTime?
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+  role             Role      @relation(fields: [roleId], references: [id])
+  roleId           String    @db.Uuid
+}
+
+model Role {
+  id       String  @id @default(uuid()) @db.Uuid
+  roleName String  @unique @map("role_name")
+  users    Users[]
+
+  @@map("role")
 }

@@ -14,7 +14,6 @@ export const app = express();
 
 // Railway termine TLS en amont : sans ça, req.protocol et req.ip sont faux.
 app.set('trust proxy', 1);
-app.disable('x-powered-by');
 
 // CSP par défaut de helmet. Pour charger des images ou scripts d'un domaine tiers,
 // surcharger la directive concernée (ex. contentSecurityPolicy.directives['img-src']).
