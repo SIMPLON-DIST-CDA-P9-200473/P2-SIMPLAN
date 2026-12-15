@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { notesRouter } from '../modules/notes/notes.routes.js';
+import { usersRouter } from '../modules/users/users.routes.js';
 
 export const apiRouter = Router();
 
@@ -14,3 +15,4 @@ apiRouter.get('/health', (req, res) => {
 });
 
 apiRouter.use('/notes', notesRouter);
+apiRouter.use('/users', usersRouter);
