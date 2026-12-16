@@ -10,4 +10,5 @@ export const courtInputSchema = z.object({
   type: z.string().trim().min(1).max(25),
   statusCourt: z.enum(['open', 'closed', 'exceptional_closure']).default('open'),
   address: z.string().trim().min(1).max(100),
+  imageUrl: z.httpUrl().nullable().optional(),
 });
