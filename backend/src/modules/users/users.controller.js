@@ -17,3 +17,8 @@ export async function loginHandler(req, res) {
   setAuthCookie(res, user.id);
   res.json(user);
 }
+
+export function logoutHandler(req, res) {
+  res.clearCookie('access_token', { path: '/api' });
+  res.status(204).end();
+}
