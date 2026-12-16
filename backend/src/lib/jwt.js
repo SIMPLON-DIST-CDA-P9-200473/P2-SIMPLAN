@@ -18,3 +18,9 @@ export function setAuthCookie(res, userId) {
 export function createEmailToken(userId) {
   return jwt.sign({ id: userId, type: 'verify_email' }, env.JWT_SECRET, { expiresIn: '24h' });
 }
+
+export function createResetToken(user) {
+  return jwt.sign({ id: user.id, type: 'reset_password' }, env.JWT_SECRET + user.password, {
+    expiresIn: '1h',
+  });
+}
