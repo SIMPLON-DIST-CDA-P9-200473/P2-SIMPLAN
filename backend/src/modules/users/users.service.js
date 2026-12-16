@@ -28,3 +28,18 @@ export async function createUser(data) {
     throw error;
   }
 }
+
+export async function loginUser({ email, password }) {
+  const user = await prisma.users.findUnique({ where: { email } });
+  if (!user) {
+    throw httpError(401, 'INVALID_CREDENTIALS', 'E-mail ou mot de passe incorrect');
+  }
+
+  const isValid = await verifyPassword(user.password, password);
+  if (!isValid) {
+    throw httpError(401, 'INVALID_CREDENTIALS', 'E-mail ou mot de passe incorrect');
+  }
+
+  const { password: _hash, ...safeUser } = user;
+  return safeUser;
+}

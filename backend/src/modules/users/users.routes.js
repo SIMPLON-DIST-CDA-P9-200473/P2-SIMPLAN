@@ -1,6 +1,7 @@
 import { Router } from 'express';
-import { createUserHandler } from './users.controller.js';
+import { createUserHandler, loginHandler } from './users.controller.js';
 
 export const usersRouter = Router();
 
 usersRouter.post('/register', createUserHandler);
+usersRouter.post('/login', loginHandler);

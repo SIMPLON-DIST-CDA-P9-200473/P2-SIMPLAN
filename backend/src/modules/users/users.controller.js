@@ -1,5 +1,5 @@
-import { createUserSchema } from './users.schemas.js';
-import { createUser } from './users.service.js';
+import { createUserSchema, loginSchema } from './users.schemas.js';
+import { createUser, loginUser } from './users.service.js';
 import { setAuthCookie } from '../../lib/jwt.js';
 
 export async function createUserHandler(req, res) {
@@ -8,4 +8,12 @@ export async function createUserHandler(req, res) {
 
   setAuthCookie(res, user.id);
   res.status(201).json(user);
+}
+
+export async function loginHandler(req, res) {
+  const data = loginSchema.parse(req.body);
+  const user = await loginUser(data);
+
+  setAuthCookie(res, user.id);
+  res.json(user);
 }
