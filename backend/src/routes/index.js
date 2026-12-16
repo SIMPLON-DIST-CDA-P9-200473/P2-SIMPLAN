@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { courtsRouter } from '../modules/courts/courts.routes.js';
 import { reservationsRouter } from '../modules/reservations/reservations.routes.js';
+import { usersRouter } from '../modules/users/users.routes.js';
 
 export const apiRouter = Router();
 
@@ -16,3 +17,4 @@ apiRouter.get('/health', (req, res) => {
 
 apiRouter.use('/courts', courtsRouter);
 apiRouter.use('/reservations', reservationsRouter);
+apiRouter.use('/users', usersRouter);

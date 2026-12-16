@@ -25,12 +25,12 @@ model Users {
   createdAt        DateTime      @default(now()) @map("created_at")
   updatedAt        DateTime      @updatedAt @map("updated_at")
   role             Role          @relation(fields: [roleId], references: [id])
-  roleId           String        @db.Uuid
+  roleId           Int           @map("role_id")
   reservations     Reservation[]
 }
 
 model Role {
-  id       String  @id @default(uuid()) @db.Uuid
+  id       Int     @id @default(autoincrement()) @map("role_id")
   roleName String  @unique @map("role_name")
   users    Users[]
 
