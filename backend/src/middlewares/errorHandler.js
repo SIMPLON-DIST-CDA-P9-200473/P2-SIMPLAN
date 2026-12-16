@@ -28,7 +28,6 @@ export function errorHandler(error, req, res, next) {
     error: {
       code: error.code ?? 'INTERNAL_ERROR',
       message: status >= 500 && isProduction ? 'Erreur interne du serveur' : error.message,
-      ...(isProduction ? {} : { stack: error.stack }),
     },
   });
 }
