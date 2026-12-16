@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useQueryClient } from '@tanstack/react-query';
 import './Inscription.css';
 
 export default function Inscription() {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+  };
+
   return (
     <main className="inscription">
       <div className="inscription__container">
@@ -69,7 +70,7 @@ export default function Inscription() {
               </label>
             </div>
           </div>
-          <button href="/connexion" type="submit" className="btn inscription__btn">
+          <button type="submit" className="btn inscription__btn">
             Créer mon compte
           </button>
         </form>
