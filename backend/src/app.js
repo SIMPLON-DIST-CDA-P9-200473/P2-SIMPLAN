@@ -3,6 +3,7 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import cookieParser from 'cookie-parser';
 
 import { env, isProduction } from './config/env.js';
 import { errorHandler } from './middlewares/errorHandler.js';
@@ -12,15 +13,12 @@ import { serveClient } from './serveClient.js';
 
 export const app = express();
 
-// Railway termine TLS en amont : sans ça, req.protocol et req.ip sont faux.
-app.set('trust proxy', 1);
-
 // CSP par défaut de helmet. Pour charger des images ou scripts d'un domaine tiers,
 // surcharger la directive concernée (ex. contentSecurityPolicy.directives['img-src']).
 app.use(helmet());
 app.use(compression());
 app.use(express.json({ limit: '1mb' }));
-app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+app.use(cookieParser());
 app.use(morgan(isProduction ? 'combined' : 'dev'));
 
 // Monté seulement si CORS_ORIGIN est renseigné (vide en production).
