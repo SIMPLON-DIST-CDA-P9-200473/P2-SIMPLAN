@@ -17,6 +17,10 @@ export async function requireAuth(req, res, next) {
     throw httpError(401, 'UNAUTHORIZED', 'Vous devez être connecté');
   }
 
+  if (payload.type !== 'access') {
+    throw httpError(401, 'UNAUTHORIZED', 'Vous devez être connecté');
+  }
+
   const user = await prisma.users.findUnique({
     where: { id: payload.id },
     omit: { password: true },

@@ -1,6 +1,8 @@
 import { prisma } from '../../lib/prisma.js';
 import { httpError } from '../../middlewares/errorHandler.js';
 import { hashPassword, verifyPassword } from '../../lib/password.js';
+import jwt from 'jsonwebtoken';
+import { env } from '../../config/env.js';
 
 const TAKEN_CONFLICT_MESSAGES = {
   username: 'Ce pseudo est déjà pris',
@@ -42,4 +44,25 @@ export async function loginUser({ email, password }) {
 
   const { password: _hash, ...safeUser } = user;
   return safeUser;
+}
+
+export async function verifyEmail(token) {
+  let payload;
+  try {
+    payload = jwt.verify(token, env.JWT_SECRET);
+  } catch (error) {
+    if (error.name === 'TokenExpiredError') {
+      throw httpError(400, 'TOKEN_EXPIRED', 'Ce lien a expiré');
+    }
+    throw httpError(400, 'TOKEN_INVALID', 'Ce lien est invalide');
+  }
+
+  if (payload.type !== 'verify_email') {
+    throw httpError(400, 'TOKEN_INVALID', 'Ce lien est invalide');
+  }
+
+  await prisma.users.updateMany({
+    where: { id: payload.id, verificationDate: null },
+    data: { verificationDate: new Date() },
+  });
 }
