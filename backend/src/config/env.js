@@ -28,6 +28,10 @@ const schema = z.object({
 
   // Laisser vide : résolu sur backend/public.
   CLIENT_DIR: z.string().optional(),
+  JWT_SECRET: z.string().min(32, 'JWT_SECRET doit faire au moins 32 caractères'),
+  SMTP_HOST: z.string().default('localhost'),
+  SMTP_PORT: z.coerce.number().default(1025),
+  APP_URL: z.url().default('http://localhost:5173'),
 });
 
 const parsed = schema.safeParse(process.env);

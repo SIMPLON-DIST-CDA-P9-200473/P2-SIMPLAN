@@ -22,6 +22,11 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
-
+  mailpit:
+    image: axllent/mailpit
+    restart: unless-stopped
+    ports:
+      - '1025:1025' # envoi des e-mails
+      - '8025:8025' # page web pour les lire
 volumes:
   pg_data:
