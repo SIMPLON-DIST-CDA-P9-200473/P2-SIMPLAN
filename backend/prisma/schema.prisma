@@ -44,6 +44,7 @@ model Court {
   type         String        @db.VarChar(25)
   statusCourt  CourtStatus   @default(open) @map("status_court")
   address      String        @db.VarChar(100)
+  imageUrl     String?       @db.VarChar(255)
   reservations Reservation[]
 
   @@map("court")

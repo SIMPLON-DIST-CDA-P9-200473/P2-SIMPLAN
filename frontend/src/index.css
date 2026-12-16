@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
 @theme {
-    --font-bricolage: "Bricolage Grotesque", sans-serif;
+    --font-bricolage: 'Bricolage Grotesque', sans-serif;
+
+    --breakpoint-mobile: 375px;
+    --breakpoint-tablet: 640px;
+    --breakpoint-laptop: 1024px;
 }
