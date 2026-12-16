@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { notesRouter } from '../modules/notes/notes.routes.js';
+import { reservationsRouter } from '../modules/reservations/reservations.routes.js';
 
 export const apiRouter = Router();
 
@@ -13,4 +13,4 @@ apiRouter.get('/health', (req, res) => {
   });
 });
 
-apiRouter.use('/notes', notesRouter);
+apiRouter.use('/reservations', reservationsRouter);
