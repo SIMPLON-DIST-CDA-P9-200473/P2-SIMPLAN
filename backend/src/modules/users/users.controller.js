@@ -22,3 +22,7 @@ export function logoutHandler(req, res) {
   res.clearCookie('access_token', { path: '/api' });
   res.status(204).end();
 }
+
+export function meHandler(req, res) {
+  res.json(req.user);
+}
