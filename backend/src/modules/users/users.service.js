@@ -81,3 +81,30 @@ export async function forgotPassword(email) {
     console.error('envoi email impossible', error);
   }
 }
+
+export async function resetPassword({ token, password }) {
+  const decoded = jwt.decode(token);
+  if (decoded?.type !== 'reset_password') {
+    throw httpError(400, 'TOKEN_INVALID', 'Ce lien est invalide');
+  }
+
+  const user = await prisma.users.findUnique({ where: { id: decoded.id } });
+  if (!user) {
+    throw httpError(400, 'TOKEN_INVALID', 'Ce lien est invalide');
+  }
+
+  try {
+    jwt.verify(token, env.JWT_SECRET + user.password);
+  } catch (error) {
+    if (error.name === 'TokenExpiredError') {
+      throw httpError(400, 'TOKEN_EXPIRED', 'Ce lien a expiré');
+    }
+    throw httpError(400, 'TOKEN_INVALID', 'Ce lien est invalide');
+  }
+
+  const passwordHash = await hashPassword(password);
+  await prisma.users.update({
+    where: { id: user.id },
+    data: { password: passwordHash },
+  });
+}
