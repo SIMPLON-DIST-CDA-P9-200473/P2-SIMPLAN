@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { email, z } from 'zod';
 
 export const createUserSchema = z.object({
   username: z.string().trim().min(3).max(30),
@@ -16,4 +16,8 @@ export const loginSchema = z.object({
 
 export const verifyEmailTokenSchema = z.object({
   token: z.string().min(1),
+});
+
+export const forgotPasswordSchema = z.object({
+  email: z.email().toLowerCase(),
 });

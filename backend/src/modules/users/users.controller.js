@@ -1,5 +1,10 @@
-import { createUserSchema, loginSchema, verifyEmailTokenSchema } from './users.schemas.js';
-import { createUser, loginUser, verifyEmail } from './users.service.js';
+import {
+  createUserSchema,
+  loginSchema,
+  verifyEmailTokenSchema,
+  forgotPasswordSchema,
+} from './users.schemas.js';
+import { createUser, loginUser, verifyEmail, forgotPassword } from './users.service.js';
 import { setAuthCookie, createEmailToken } from '../../lib/jwt.js';
 import { sendVerificationEmail } from '../../lib/mailer.js';
 
@@ -37,4 +42,12 @@ export async function verifyEmailHandler(req, res) {
   const { token } = verifyEmailTokenSchema.parse(req.body);
   await verifyEmail(token);
   res.status(204).end();
+}
+
+export async function forgotPasswordHandler(req, res) {
+  const { email } = forgotPasswordSchema.parse(req.body);
+
+  await forgotPassword(email);
+
+  res.status(200).json({ message: 'Si un compte existe avec cet e-mail, un lien a été envoyé' });
 }
