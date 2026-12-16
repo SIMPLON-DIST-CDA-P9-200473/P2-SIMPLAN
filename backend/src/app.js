@@ -3,6 +3,7 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import cookieParser from 'cookie-parser';
 
 import { env, isProduction } from './config/env.js';
 import { errorHandler } from './middlewares/errorHandler.js';
@@ -20,7 +21,7 @@ app.set('trust proxy', 1);
 app.use(helmet());
 app.use(compression());
 app.use(express.json({ limit: '1mb' }));
-app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+app.use(cookieParser());
 app.use(morgan(isProduction ? 'combined' : 'dev'));
 
 // Monté seulement si CORS_ORIGIN est renseigné (vide en production).

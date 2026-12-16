@@ -28,6 +28,7 @@ const schema = z.object({
 
   // Laisser vide : résolu sur backend/public.
   CLIENT_DIR: z.string().optional(),
+  JWT_SECRET: z.string().min(32, 'JWT_SECRET doit faire au moins 32 caractères'),
 });
 
 const parsed = schema.safeParse(process.env);
