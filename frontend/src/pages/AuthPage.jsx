@@ -1,12 +1,43 @@
-import './Inscription.css';
+import './AuthPage.css';
 
-export default function Inscription() {
-  const handleSubmit = (e) => {
-    e.preventDefault();
-  };
-
+export default function AuthPage() {
   return (
-    <main className="inscription">
+    <main className="auth">
+      <div className="connexion__container">
+        <form className="connexion__form">
+          <div className="connexion__titre">
+            <h1>Se connecter</h1>
+            <p>Accéder à vos réservation</p>
+          </div>
+
+          <div className="connexion__champ">
+            <label htmlFor="email">
+              Adresse e-mail
+              <span className="connexion__requis" aria-hidden="true">
+                *
+              </span>
+            </label>
+            <input type="email" id="email" name="email" required />
+
+            <div className="mdp__container">
+              <label htmlFor="motdepasse">
+                Mot de passe
+                <span className="connexion__requis" aria-hidden="true">
+                  *
+                </span>
+              </label>
+              <input type="password" id="motdepasse" name="motdepasse" required />
+              <a href="/forgotpassword" target="_blank" rel="noopener noreferrer">
+                Mot de passe oublié ?
+              </a>
+            </div>
+          </div>
+          <button type="submit" className="btn connexion__btn">
+            Se connecter
+          </button>
+        </form>
+      </div>
+
       <div className="inscription__container">
         <form className="inscription__form">
           <div className="inscription__titre">
