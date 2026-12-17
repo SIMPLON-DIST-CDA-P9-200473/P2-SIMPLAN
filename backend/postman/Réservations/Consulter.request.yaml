@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:3000/api/reservations/dff6c0ca-d12e-4752-990d-fb1f65b87e1d
+method: GET
+order: 2000

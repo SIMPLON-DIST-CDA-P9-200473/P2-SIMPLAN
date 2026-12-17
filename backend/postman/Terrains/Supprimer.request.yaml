@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:3000/api/courts/7d113bb0-7bbb-49e4-9a3b-83c2299088df
+method: DELETE
+order: 5000

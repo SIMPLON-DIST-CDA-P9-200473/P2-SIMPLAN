@@ -1,0 +1,21 @@
+$kind: http-request
+url: http://localhost:3000/api/users/register
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"username\": \"postman-test\",\r
+
+    \  \"email\": \"postman-test@example.com\",\r
+
+    \  \"password\": \"MotDePasse123!\",\r
+
+    \  \"lastName\": \"Test\",\r
+
+    \  \"firstName\": \"Postman\",\r
+
+    \  \"phone\": \"0600000000\"\r
+
+    }"
+order: 1000
