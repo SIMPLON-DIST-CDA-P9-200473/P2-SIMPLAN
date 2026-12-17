@@ -25,7 +25,7 @@ Le résultat est gardé dans le cache de TanStack Query, sous la clé `['me']`. 
 
 - [x] `src/api/users.js` : `useMe`, `useLogin`, `useLogout`
 - [x] `src/components/Layout.jsx` : le header et la page en cours
-- [x] `src/components/RequireAuth.jsx` : renvoie vers `/connexion` si personne n'est connecté
+- [x] `src/components/RequireAuth.jsx` : renvoie vers `/auth` si personne n'est connecté
 
 ## Étape 1 : le Layout autour des pages
 
@@ -35,8 +35,7 @@ Le résultat est gardé dans le cache de TanStack Query, sous la clé `['me']`. 
 import { createBrowserRouter } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import Home from '@/pages/Home';
-import Inscription from '@/pages/Inscription';
-import Connexion from '@/pages/Connexion';
+import AuthPage from '@/pages/AuthPage';
 import NotFound from '@/pages/NotFound';
 
 export const router = createBrowserRouter([
@@ -44,8 +43,8 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { path: '/', element: <Home /> },
-      { path: '/inscription', element: <Inscription /> },
-      { path: '/connexion', element: <Connexion /> },
+      { path: '/auth', element: <AuthPage /> },
+      { path: '/forgotpassword', element: <AuthPage /> },
       { path: '*', element: <NotFound /> },
     ],
   },
@@ -79,7 +78,7 @@ export default function Header() {
 
       {/* Rien pendant le chargement, sinon « Se connecter » clignote à chaque F5 */}
       {!isPending && !user && (
-        <Link to="/connexion" className={buttonClass}>
+        <Link to="/auth" className={buttonClass}>
           Se connecter
         </Link>
       )}
@@ -106,7 +105,7 @@ export default function Header() {
 
 ## Étape 3 : le formulaire de connexion
 
-Dans `src/pages/Connexion.jsx` :
+La connexion et l'inscription sont sur la même page, `/auth`. Dans `src/pages/AuthPage.jsx` :
 
 - [ ] Ajouter les imports et la logique au début du composant :
 
@@ -114,13 +113,13 @@ Dans `src/pages/Connexion.jsx` :
 import { useNavigate } from 'react-router-dom';
 import { toErrorMessage } from '@/api/client';
 import { useLogin } from '@/api/users';
-import './Connexion.css';
+import './AuthPage.css';
 
-export default function Connexion() {
+export default function AuthPage() {
   const login = useLogin();
   const navigate = useNavigate();
 
-  function handleSubmit(event) {
+  function handleLogin(event) {
     event.preventDefault(); // empêche le navigateur de recharger la page
     const form = new FormData(event.currentTarget);
 
@@ -139,7 +138,7 @@ export default function Connexion() {
 - [ ] Brancher le formulaire :
 
 ```jsx
-<form className="connexion__form" onSubmit={handleSubmit}>
+<form className="connexion__form" onSubmit={handleLogin}>
 ```
 
 - [ ] Remplacer le bouton, avec l'erreur au-dessus :
@@ -228,8 +227,7 @@ import Layout from '@/components/Layout';
 import RequireAuth from '@/components/RequireAuth';
 import RequireVerified from '@/components/RequireVerified';
 import Home from '@/pages/Home';
-import Inscription from '@/pages/Inscription';
-import Connexion from '@/pages/Connexion';
+import AuthPage from '@/pages/AuthPage';
 import Profil from '@/pages/Profil';
 import Reserver from '@/pages/Reserver';
 import NotFound from '@/pages/NotFound';
@@ -240,8 +238,8 @@ export const router = createBrowserRouter([
     children: [
       // Tout le monde
       { path: '/', element: <Home /> },
-      { path: '/inscription', element: <Inscription /> },
-      { path: '/connexion', element: <Connexion /> },
+      { path: '/auth', element: <AuthPage /> },
+      { path: '/forgotpassword', element: <AuthPage /> },
 
       // Connecté
       {
@@ -281,7 +279,7 @@ Le lien est visible par tous : ce sont `RequireAuth` et `RequireVerified` qui re
 
 | Utilisateur           | Page affichée |
 | --------------------- | ------------- |
-| Visiteur              | `/connexion`  |
+| Visiteur              | `/auth`       |
 | Connecté, non vérifié | `/profil`     |
 | Connecté et vérifié   | `Reserver`    |
 
@@ -304,42 +302,34 @@ export function useRegister() {
 }
 ```
 
-- [ ] Dans `src/pages/Inscription.jsx`, remplacer les imports et le `handleSubmit` actuel :
+- [ ] Dans `src/pages/AuthPage.jsx`, ajouter `useRegister` à l'import de `useLogin`, puis dans le composant, sous `handleLogin` :
 
 ```jsx
-import { useNavigate } from 'react-router-dom';
-import { toErrorMessage } from '@/api/client';
-import { useRegister } from '@/api/users';
-import './Inscription.css';
+const register = useRegister();
 
-export default function Inscription() {
-  const register = useRegister();
-  const navigate = useNavigate();
+function handleRegister(event) {
+  event.preventDefault();
+  const form = new FormData(event.currentTarget);
 
-  function handleSubmit(event) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-
-    register.mutate(
-      {
-        username: form.get('username'),
-        email: form.get('email'),
-        password: form.get('motdepasse'),
-        firstName: form.get('prénom'),
-        lastName: form.get('nom'),
-      },
-      { onSuccess: () => navigate('/profil') },
-    );
-  }
-
-  // ... le return ne change pas, sauf les points ci-dessous
+  register.mutate(
+    {
+      username: form.get('username'),
+      email: form.get('email'),
+      password: form.get('motdepasse'),
+      firstName: form.get('prénom'),
+      lastName: form.get('nom'),
+    },
+    { onSuccess: () => navigate('/profil') },
+  );
 }
 ```
+
+- [ ] Les deux formulaires ont des champs avec les mêmes `id` (`email` et `motdepasse`) : cliquer sur « Adresse e-mail » dans l'inscription sélectionne le champ de la connexion. Dans l'inscription, renommer les `id` et les `htmlFor` en `inscription-email` et `inscription-motdepasse`. Ne pas toucher aux `name`.
 
 - [ ] Brancher le formulaire :
 
 ```jsx
-<form className="inscription__form" onSubmit={handleSubmit}>
+<form className="inscription__form" onSubmit={handleRegister}>
 ```
 
 - [ ] Ajouter le pseudo, juste avant le champ e-mail :

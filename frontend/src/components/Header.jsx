@@ -16,7 +16,7 @@ export default function Header() {
 
       {/* Rien pendant le chargement, sinon « Se connecter » clignote à chaque F5 */}
       {!isPending && !user && (
-        <Link to="/connexion" className={buttonClass}>
+        <Link to="/auth" className={buttonClass}>
           Se connecter
         </Link>
       )}
