@@ -1,12 +1,11 @@
 import { createBrowserRouter } from 'react-router-dom';
 import Home from '@/pages/Home';
-import Inscription from '@/pages/Inscription';
-import Connexion from '@/pages/Connexion';
+import AuthPage from '@/pages/AuthPage';
 import NotFound from '@/pages/NotFound';
 
 export const router = createBrowserRouter([
   { path: '/', element: <Home /> },
-  { path: '/inscription', element: <Inscription /> },
-  { path: '/connexion', element: <Connexion /> },
+  { path: '/auth', element: <AuthPage /> },
+  { path: '/forgotpassword', element: <AuthPage /> },
   { path: '*', element: <NotFound /> },
 ]);
