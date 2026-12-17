@@ -9,7 +9,7 @@ export default function Header() {
       </Link>
 
       <Link
-        to="/connexion"
+        to="/auth"
         className="rounded-lg border-2 border-black px-4 py-2 font-semibold text-black"
       >
         Se connecter
