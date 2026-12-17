@@ -9,7 +9,7 @@ export default function Header() {
   const logout = useLogout();
 
   return (
-    <header className="flex items-center justify-between border-b border-zinc-200 px-6 py-3">
+    <header className="flex items-center justify-between border-b border-zinc-200 bg-white px-6 py-3">
       <Link to="/">
         <img src={logo} alt="Simplan" width="120" height="26" />
       </Link>

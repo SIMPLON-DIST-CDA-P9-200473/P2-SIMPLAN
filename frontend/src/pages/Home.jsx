@@ -1,4 +1,3 @@
-import Header from '@/components/Header';
 import CourtCard from '@/components/CourtCard';
 import { useCourts } from '@/api/courts';
 
