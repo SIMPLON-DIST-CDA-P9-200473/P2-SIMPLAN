@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://localhost:3000/api/reservations/dff6c0ca-d12e-4752-990d-fb1f65b87e1d
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"code\": \"POSTMAN-RES-1\",\r
+
+    \  \"startDatetime\": \"2026-12-18T10:00:00+01:00\",\r
+
+    \  \"endDatetime\": \"2026-12-18T11:00:00+01:00\",\r
+
+    \  \"partySize\": 3,\r
+
+    \  \"userId\": \"4102aca1-0d80-4b90-88bf-cff02277c5bb\",\r
+
+    \  \"courtId\": \"35f08eb4-c4cf-49ec-bc97-15e1d6f51298\",\r
+
+    \  \"statusId\": 1\r
+
+    }"
+order: 4000

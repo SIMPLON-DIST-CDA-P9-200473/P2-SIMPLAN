@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:3000/api/courts/57a6a1ca-41d5-41fa-91c4-7572139fbe65
+method: GET
+order: 1627
