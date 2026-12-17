@@ -1,4 +1,3 @@
-import Header from '@/components/Header';
 import CourtCard from '@/components/CourtCard';
 import { useCourts } from '@/api/courts';
 
@@ -8,12 +7,12 @@ export default function Home() {
   return (
     <>
       <main>
-        <h1 className="py-10 text-center font-bricolage text-5xl font-extrabold tracking-tight">
+        <h1 className="px-4 py-10 text-center font-bricolage text-3xl font-extrabold tracking-tight tablet:text-5xl">
           Un terrain dispo ?
           <br />
           Réserve ton créneau !
         </h1>
-        <section className="mx-auto w-[1280px] p-8">
+        <section className="px-4 py-8 tablet:px-6">
           <h2 className="mb-6 font-bricolage text-2xl font-bold">Encore libre aujourd'hui</h2>
 
           {isPending ? (

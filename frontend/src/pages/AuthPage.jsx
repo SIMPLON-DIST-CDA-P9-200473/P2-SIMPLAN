@@ -2,9 +2,9 @@ import './AuthPage.css';
 
 export default function AuthPage() {
   return (
-    <main className="auth">
-      <div className="connexion__container">
-        <form className="connexion__form">
+    <main className="auth flex flex-1 flex-col items-center justify-center gap-6 px-4 py-6 laptop:flex-row laptop:gap-10 laptop:py-8">
+      <div className="w-full max-w-[450px]">
+        <form className="connexion__form p-5 tablet:p-8">
           <div className="connexion__titre">
             <h1>Se connecter</h1>
             <p>Accéder à vos réservation</p>
@@ -38,16 +38,16 @@ export default function AuthPage() {
         </form>
       </div>
 
-      <div className="inscription__container">
-        <form className="inscription__form">
+      <div className="w-full max-w-[450px]">
+        <form className="inscription__form p-5 tablet:p-8">
           <div className="inscription__titre">
             <h1>Créer un compte</h1>
             <p>Gratuit, nécessaire pour réserver un créneau</p>
           </div>
 
           <div className="inscription__champ">
-            <div className="nomPrénom">
-              <div className="prénom">
+            <div className="flex flex-col tablet:flex-row tablet:gap-4">
+              <div className="flex-1">
                 <label htmlFor="prénom">
                   Prénom
                   <span className="inscription__requis" aria-hidden="true">
@@ -57,7 +57,7 @@ export default function AuthPage() {
                 <input type="text" id="prénom" name="prénom" required />
               </div>
 
-              <div className="nom">
+              <div className="flex-1">
                 <label htmlFor="nom">
                   Nom
                   <span className="inscription__requis" aria-hidden="true">
