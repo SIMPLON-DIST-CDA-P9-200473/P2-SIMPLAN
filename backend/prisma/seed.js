@@ -9,7 +9,8 @@ const courts = [
     type: 'Tennis',
     statusCourt: 'open',
     address: '12 rue des Sports, 75012 Paris',
-    imageUrl: 'https://images.pexels.com/photos/5739119/pexels-photo-5739119.jpeg',
+    imageUrl:
+      'https://images.pexels.com/photos/5739119/pexels-photo-5739119.jpeg?auto=compress&w=800',
   },
   {
     name: 'Tennis couvert',
@@ -17,7 +18,8 @@ const courts = [
     type: 'Tennis',
     statusCourt: 'open',
     address: '8 avenue du Stade, 75013 Paris',
-    imageUrl: 'https://images.pexels.com/photos/22944846/pexels-photo-22944846.jpeg',
+    imageUrl:
+      'https://images.pexels.com/photos/22944846/pexels-photo-22944846.jpeg?auto=compress&w=800',
   },
   {
     name: 'Padel central',
@@ -25,7 +27,8 @@ const courts = [
     type: 'Padel',
     statusCourt: 'open',
     address: '24 rue du Parc, 75014 Paris',
-    imageUrl: 'https://images.pexels.com/photos/37978261/pexels-photo-37978261.jpeg',
+    imageUrl:
+      'https://images.pexels.com/photos/37978261/pexels-photo-37978261.jpeg?auto=compress&w=800',
   },
   {
     name: 'Padel côté parc',
@@ -33,7 +36,8 @@ const courts = [
     type: 'Padel',
     statusCourt: 'open',
     address: '5 boulevard des Sports, 75015 Paris',
-    imageUrl: 'https://images.pexels.com/photos/32234837/pexels-photo-32234837.jpeg',
+    imageUrl:
+      'https://images.pexels.com/photos/32234837/pexels-photo-32234837.jpeg?auto=compress&w=800',
   },
   {
     name: 'Terrain de volley',
@@ -41,7 +45,8 @@ const courts = [
     type: 'Volley',
     statusCourt: 'open',
     address: '18 rue des Clubs, 75016 Paris',
-    imageUrl: 'https://images.pexels.com/photos/6203561/pexels-photo-6203561.jpeg',
+    imageUrl:
+      'https://images.pexels.com/photos/6203561/pexels-photo-6203561.jpeg?auto=compress&w=800',
   },
   {
     name: 'Football 5 contre 5',
@@ -49,7 +54,8 @@ const courts = [
     type: 'Football',
     statusCourt: 'open',
     address: '31 avenue du Sport, 75017 Paris',
-    imageUrl: 'https://images.pexels.com/photos/29803795/pexels-photo-29803795.jpeg',
+    imageUrl:
+      'https://images.pexels.com/photos/29803795/pexels-photo-29803795.jpeg?auto=compress&w=800',
   },
 ];
 

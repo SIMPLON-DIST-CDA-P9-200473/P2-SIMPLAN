@@ -10,11 +10,11 @@ export default function Home() {
       <Header />
       <main>
         <h1 className="py-10 text-center font-bricolage text-5xl font-extrabold tracking-tight">
-          Un terrain, un atelier, un bureau ?
+          Un terrain dispo ?
           <br />
-          Réserve ton créneau.
+          Réserve ton créneau !
         </h1>
-        <section className="w-full p-8">
+        <section className="mx-auto w-[1280px] p-8">
           <h2 className="mb-6 font-bricolage text-2xl font-bold">Encore libre aujourd'hui</h2>
 
           {isPending ? (

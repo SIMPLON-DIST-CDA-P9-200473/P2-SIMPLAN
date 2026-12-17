@@ -64,7 +64,7 @@ model Reservation {
   statusId Int    @map("status_id")
 
   user   Users             @relation(fields: [userId], references: [id])
-  court  Court             @relation(fields: [courtId], references: [id]) //
+  court  Court             @relation(fields: [courtId], references: [id])
   status ReservationStatus @relation(fields: [statusId], references: [id])
 
   @@map("RESERVATION")
