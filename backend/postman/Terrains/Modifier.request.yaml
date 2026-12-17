@@ -1,0 +1,21 @@
+$kind: http-request
+url: http://localhost:3000/api/courts/57a6a1ca-41d5-41fa-91c4-7572139fbe65
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Terrain de volley\",\r
+
+    \    \"capacity\": 4,\r
+
+    \    \"type\": \"Volley\",\r
+
+    \    \"statusCourt\": \"open\",\r
+
+    \    \"address\": \"18 rue des Clubs, 75016 Paris\",\r
+
+    \    \"imageUrl\": \"https://images.pexels.com/photos/6203561/pexels-photo-6203561.jpeg?auto=compress&w=800\"\r
+
+    }"
+order: 4000
